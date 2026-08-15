@@ -1,0 +1,69 @@
+# === IDE and Editor ===
+.vs/
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# === Claude Code Local ===
+.claude/settings.local.json
+CLAUDE.local.md
+production/session-logs/
+production/session-states/*.md
+
+# === Build Output ===
+build/
+builds/
+bin/
+obj/
+out/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+
+# === Engine/Platform Specific ===
+.godot/
+[Ll]ibrary/
+[Tt]emp/
+[Bb]inaries/
+Intermediate/
+DerivedData/
+
+# === Web ===
+node_modules/
+.npm/
+.next/
+.out/
+.nuxt/
+dist/
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# === Environment ===
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# === Packages ===
+vendor/
+packages/
+
+# === OS Generated ===
+Desktop.ini
+$RECYCLE.BIN/

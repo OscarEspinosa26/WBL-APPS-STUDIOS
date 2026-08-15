@@ -1,0 +1,225 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git checkout*)",
+      "Bash(git branch*)",
+      "Bash(git merge*)",
+      "Bash(git stash*)",
+      "Bash(npm install*)",
+      "Bash(npm run*)",
+      "Bash(npx*)",
+      "Bash(pip install*)",
+      "Bash(pipenv*)",
+      "Bash(python*)",
+      "Bash(python3*)",
+      "Bash(py*)",
+      "Bash(node*)",
+      "Bash(yarn*)",
+      "Bash(deno*)",
+      "Bash(bun*)",
+      "Bash(cargo*)",
+      "Bash(go*)",
+      "Bash(dotnet*)",
+      "Bash(make*)",
+      "Bash(cmake*)",
+      "Bash(docker*)",
+      "Bash(docker-compose*)",
+      "Bash(kubectl*)",
+      "Bash(curl*)",
+      "Bash(wget*)",
+      "Bash(ls*)",
+      "Bash(dir*)",
+      "Bash(find*)",
+      "Bash(cat*)",
+      "Bash(head*)",
+      "Bash(tail*)",
+      "Bash(grep*)",
+      "Bash(mkdir*)",
+      "Bash(cp*)",
+      "Bash(mv*)",
+      "Bash(chmod*)",
+      "Bash(npm test*)",
+      "Bash(pytest*)",
+      "Bash(jest*)",
+      "Bash(vitest*)",
+      "Bash(cargo test*)",
+      "Bash(go test*)",
+      "Bash(npm run lint*)",
+      "Bash(eslint*)",
+      "Bash(pylint*)",
+      "Bash(flake8*)",
+      "Bash(black*)",
+      "Bash(ruff*)",
+      "Bash(tsc*)",
+      "Bash(ollama*)",
+      "Bash(echo*)",
+      "Bash(type*)",
+      "Bash(which*)",
+      "Bash(whoami)",
+      "Bash(date*)",
+      "Bash(pwd)",
+      "Bash(numfmt*)",
+      "Bash(wc*)",
+      "Bash(stat*)",
+      "Bash(sed*)",
+      "Bash(basename*)",
+      "Bash(dirname*)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(rm -f*)",
+      "Bash(sudo*)",
+      "Bash(cat .env)",
+      "Bash(cat *.env*)",
+      "Bash(printenv)",
+      "Bash(env)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(dd*)",
+      "Bash(mkfs*)",
+      "Bash(format*)",
+      "Bash(chown*)",
+      "Bash(useradd*)",
+      "Bash(userdel*)",
+      "Bash(usermod*)",
+      "Bash(passwd*)",
+      "Bash(shutdown*)",
+      "Bash(reboot*)",
+      "Bash(poweroff*)",
+      "Bash(wall*)",
+      "Bash(ssh*)",
+      "Bash(scp*)",
+      "Bash(ftp*)",
+      "Bash(wget*--output-document=/etc*)",
+      "Bash(curl*|*bash)",
+      "Bash(curl*|*sh)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/session-start.sh",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/detect-gaps.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "git commit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-commit.sh",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "git push",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-push.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "npm run build",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-bundles.sh",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "deploy",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-deployment.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-assets.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/log-agent.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-compact.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/session-stop.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/log-agent.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
