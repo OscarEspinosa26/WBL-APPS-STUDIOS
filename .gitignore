@@ -11,8 +11,7 @@ Thumbs.db
 # === Claude Code Local ===
 .claude/settings.local.json
 CLAUDE.local.md
-production/session-logs/
-production/session-states/*.md
+production/
 
 # === Build Output ===
 build/
